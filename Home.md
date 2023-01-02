@@ -32,3 +32,4 @@ As port 80 is open, we can check what's on there from the browser.
 
 ![hackme](https://user-images.githubusercontent.com/70098821/210267928-67787d32-6dfa-48d1-b30a-306c96909146.JPG)
 
+trying to run a gobuster scan on the website at 80: https://www.kali.org/tools/gobuster/
