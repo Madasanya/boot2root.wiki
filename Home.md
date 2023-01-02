@@ -37,3 +37,9 @@ As port 80 is open, we can check what's on there from the browser.
 ![hackme](https://user-images.githubusercontent.com/70098821/210267928-67787d32-6dfa-48d1-b30a-306c96909146.JPG)
 
 trying to run a gobuster scan on the website at 80: https://www.kali.org/tools/gobuster/
+
+guide for gobuster: https://null-byte.wonderhowto.com/how-to/scan-websites-for-interesting-directories-files-with-gobuster-0197226/
+
+using this wordlist: https://github.com/danielmiessler/SecLists/blob/master/Discovery/Web-Content/common.txt
+
+responsecodes from http: https://null-byte.wonderhowto.com/forum/http-request-request-methods-and-http-response-codes-0179947/
