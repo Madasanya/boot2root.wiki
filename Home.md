@@ -2,6 +2,10 @@ Welcome to the boot2root wiki!
 
 writeup:
 
+The VM doesn't display its IP, so I checked from the admin page of my router.
+
+Now checking the ports on the VM.
+
 ```console
 henne@DESKTOP-41RB20U:~$ nmap -p- -sV -O 192.168.178.62
 TCP/IP fingerprinting (for OS scan) requires root privileges.
