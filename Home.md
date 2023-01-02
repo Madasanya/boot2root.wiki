@@ -1,5 +1,9 @@
 Welcome to the boot2root wiki!
 
+**vulnerability walkthrough**
+
+https://www.infosecarticles.com/sumo-1-vulnhub-walkthrough/
+
 writeup:
 
 The VM doesn't display its IP, but since my VM runs with the bridged adapter for the network, I can check from the admin page of my router.
