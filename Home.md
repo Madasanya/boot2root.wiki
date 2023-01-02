@@ -2,7 +2,7 @@ Welcome to the boot2root wiki!
 
 writeup:
 
-The VM doesn't display its IP, so I checked from the admin page of my router.
+The VM doesn't display its IP, but since my VM runs with the bridged adapter for the network, I can check from the admin page of my router.
 
 Now checking the ports on the VM.
 
