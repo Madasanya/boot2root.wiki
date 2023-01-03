@@ -437,6 +437,9 @@ DOWNLOADED: 3388 - FOUND: 30
 
 ![image](https://user-images.githubusercontent.com/64751701/210415424-e5008133-a2af-45ce-a958-51218c2eccb7.png)
 
+from here go to user details and get the user email.
+then from the found dirb https output check **https://192.168.56.101/webmail** and enter the email _laurie@borntosec.net_ and the password of user lmezard.
+
 email contents: 
 
 ```
