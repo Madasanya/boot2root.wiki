@@ -366,6 +366,8 @@ DOWNLOADED: 276720 - FOUND: 36
 
 ## dirb cgi vulns
 
+https://www.hackers-arise.com/post/2016/12/13/web-app-hacling-part-4-using-dirb-to-find-hidden-directories
+
 ```console
 madasanya:vulns>>dirb http://192.168.56.101 /usr/share/dirb/wordlists/vulns/cgis.txt 
 
