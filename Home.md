@@ -50,7 +50,9 @@ responsecodes from http: https://null-byte.wonderhowto.com/forum/http-request-re
 
 
 ***
-Dirb
+# Dirb
+
+## http
 
 ```console
 madasanya:vulns>> dirb http://192.168.56.101/
@@ -83,6 +85,8 @@ GENERATED WORDS: 4612
 END_TIME: Tue Jan  3 18:31:06 2023
 DOWNLOADED: 4612 - FOUND: 4
 ```
+
+## https
 
 ```console
 madasanya:vulns>>dirb https://192.168.56.101/
@@ -360,6 +364,7 @@ END_TIME: Tue Jan  3 18:48:37 2023
 DOWNLOADED: 276720 - FOUND: 36
 ```
 
+## dirb cgi vulns
 
 ```console
 madasanya:vulns>>dirb http://192.168.56.101 /usr/share/dirb/wordlists/vulns/cgis.txt 
@@ -416,7 +421,7 @@ DOWNLOADED: 3388 - FOUND: 30
 
 ***
 
-Forum:
+# Forum
 
 ![image](https://user-images.githubusercontent.com/64751701/210416615-d139cede-5275-486a-a0f0-1681bd87b053.png)
 
