@@ -446,3 +446,5 @@ You cant connect to the databases now. Use root/Fg-'kKXBj87E:aJ$
 
 Best regards.
 ```
+
+-> use to login to `192.168.56.101/phpmyadmin` with _root_ and pw `Fg-'kKXBj87E:aJ$`
