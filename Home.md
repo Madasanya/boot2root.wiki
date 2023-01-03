@@ -11,25 +11,29 @@ The VM doesn't display its IP, but since my VM runs with the bridged adapter for
 Now checking the ports on the VM.
 
 ```console
-henne@DESKTOP-41RB20U:~$ nmap -p- -sV -O 192.168.178.62
-TCP/IP fingerprinting (for OS scan) requires root privileges.
-QUITTING!
-henne@DESKTOP-41RB20U:~$ nmap -p- -sV 192.168.178.62
-Starting Nmap 7.80 ( https://nmap.org ) at 2023-01-02 19:05 CET
-Nmap scan report for 192.168.178.62
-Host is up (0.0096s latency).
-Not shown: 65529 closed ports
-PORT    STATE SERVICE    VERSION
-21/tcp  open  ftp        vsftpd 2.0.8 or later
-22/tcp  open  ssh        OpenSSH 5.9p1 Debian 5ubuntu1.7 (Ubuntu Linux; protocol 2.0)
-80/tcp  open  http       Apache httpd 2.2.22 ((Ubuntu))
-143/tcp open  imap       Dovecot imapd
-443/tcp open  ssl/http   Apache httpd 2.2.22
-993/tcp open  ssl/imaps?
+henne@DESKTOP-41RB20U:~$ sudo nmap -p- -sV -O 192.168.178.62
+Password:
+Starting Nmap 7.93 ( https://nmap.org ) at 2023-01-03 19:11 CET
+Nmap scan report for BornToSecHackMe.fritz.box (192.168.178.62)
+Host is up (0.0044s latency).
+Not shown: 65529 closed tcp ports (reset)
+PORT    STATE SERVICE  VERSION
+21/tcp  open  ftp      vsftpd 2.0.8 or later
+22/tcp  open  ssh      OpenSSH 5.9p1 Debian 5ubuntu1.7 (Ubuntu Linux; protocol 2.0)
+80/tcp  open  http     Apache httpd 2.2.22 ((Ubuntu))
+143/tcp open  imap     Dovecot imapd
+443/tcp open  ssl/http Apache httpd 2.2.22
+993/tcp open  ssl/imap Dovecot imapd
+MAC Address: 08:00:27:DE:E1:7A (Oracle VirtualBox virtual NIC)
+Device type: general purpose
+Running: Linux 3.X
+OS CPE: cpe:/o:linux:linux_kernel:3
+OS details: Linux 3.2 - 3.16
+Network Distance: 1 hop
 Service Info: Host: 127.0.1.1; OS: Linux; CPE: cpe:/o:linux:linux_kernel
 
-Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
-Nmap done: 1 IP address (1 host up) scanned in 34.50 seconds
+OS and Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+Nmap done: 1 IP address (1 host up) scanned in 26.68 seconds
 ```
 
 As port 80 is open, we can check what's on there from the browser.
