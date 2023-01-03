@@ -357,8 +357,62 @@ GENERATED WORDS: 4612
 
 -----------------
 END_TIME: Tue Jan  3 18:48:37 2023
-DOWNLOADED: 276720 - FOUND: 36```
+DOWNLOADED: 276720 - FOUND: 36
+```
 
+
+```console
+madasanya:vulns>>dirb http://192.168.56.101 /usr/share/dirb/wordlists/vulns/cgis.txt 
+
+-----------------
+DIRB v2.22
+By The Dark Raver
+-----------------
+
+START_TIME: Tue Jan  3 14:44:39 2023
+URL_BASE: http://192.168.56.101/
+WORDLIST_FILES: /usr/share/dirb/wordlists/vulns/cgis.txt
+
+-----------------
+
+GENERATED WORDS: 3388
+
+---- Scanning URL: http://192.168.56.101/ ----
++ http://192.168.56.101/./ (CODE:200|SIZE:1025)
++ http://192.168.56.101/%NETHOOD%/ (CODE:400|SIZE:306)
++ http://192.168.56.101/?mod=node&nid=some_thing&op=view (CODE:200|SIZE:1025)
++ http://192.168.56.101/?mod=some_thing&op=browse (CODE:200|SIZE:1025)
++ http://192.168.56.101// (CODE:200|SIZE:1025)
++ http://192.168.56.101/?Open (CODE:200|SIZE:1025)
++ http://192.168.56.101/?OpenServer (CODE:200|SIZE:1025)
++ http://192.168.56.101/%2e/ (CODE:200|SIZE:1025)
++ http://192.168.56.101/%a%s%p%d (CODE:400|SIZE:306)
++ http://192.168.56.101/default.htm%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20% (CODE:400|SIZE:306)
++ http://192.168.56.101/cgi-bin/ssi//%2e%2e/%2e%2e/%2e%2e/%2e%2e/%2e%2e/%2e%2e/%2e%2e/etc/passwd (CODE:400|SIZE:306)
++ http://192.168.56.101/%2E%2E/%2E%2E/%2E%2E/%2E%2E/%2E%2E/windows/win.ini (CODE:400|SIZE:306)
++ http://192.168.56.101/%2e%2e/%2e%2e/%2e%2e/%2e%2e/%2e%2e/%2e%2e/%2e%2e/etc/passwd (CODE:400|SIZE:306)
++ http://192.168.56.101/?mod=<script>alert(document.cookie)</script>&op=browse (CODE:200|SIZE:1025)
++ http://192.168.56.101/?sql_debug=1 (CODE:200|SIZE:1025)
++ http://192.168.56.101/// (CODE:200|SIZE:1025)
++ http://192.168.56.101/doc/ (CODE:403|SIZE:286)
++ http://192.168.56.101/cgi-bin/ (CODE:403|SIZE:290)
++ http://192.168.56.101/server-status (CODE:403|SIZE:295)
++ http://192.168.56.101/?PageServices (CODE:200|SIZE:1025)
++ http://192.168.56.101/?wp-cs-dump (CODE:200|SIZE:1025)
++ http://192.168.56.101/forum/ (CODE:403|SIZE:288)
++ http://192.168.56.101/icons/ (CODE:403|SIZE:288)
++ http://192.168.56.101//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////// (CODE:200|SIZE:1025)
++ http://192.168.56.101/?pattern=/etc/*&sort=name (CODE:200|SIZE:1025)
++ http://192.168.56.101/?D=A (CODE:200|SIZE:1025)
++ http://192.168.56.101/?N=D (CODE:200|SIZE:1025)
++ http://192.168.56.101/?S=A (CODE:200|SIZE:1025)
++ http://192.168.56.101/?M=A (CODE:200|SIZE:1025)
++ http://192.168.56.101/?\"><script>alert('Vulnerable');</script> (CODE:200|SIZE:1025)
+
+-----------------
+END_TIME: Tue Jan  3 14:44:48 2023
+DOWNLOADED: 3388 - FOUND: 30
+```
 
 ***
 
