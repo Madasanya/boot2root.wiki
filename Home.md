@@ -45,6 +45,43 @@ using this wordlist: https://github.com/danielmiessler/SecLists/blob/master/Disc
 responsecodes from http: https://null-byte.wonderhowto.com/forum/http-request-request-methods-and-http-response-codes-0179947/
 
 
+***
+Dirb
+
+```console
+madasanya:vulns>> dirb http://192.168.56.101/
+
+-----------------
+DIRB v2.22
+By The Dark Raver
+-----------------
+
+START_TIME: Tue Jan  3 18:30:47 2023
+URL_BASE: http://192.168.56.101/
+WORDLIST_FILES: /usr/share/dirb/wordlists/common.txt
+
+-----------------
+
+GENERATED WORDS: 4612
+
+---- Scanning URL: http://192.168.56.101/ ----
++ http://192.168.56.101/cgi-bin/ (CODE:403|SIZE:290)
+==> DIRECTORY: http://192.168.56.101/fonts/
++ http://192.168.56.101/forum (CODE:403|SIZE:287)
++ http://192.168.56.101/index.html (CODE:200|SIZE:1025)
++ http://192.168.56.101/server-status (CODE:403|SIZE:295)
+
+---- Entering directory: http://192.168.56.101/fonts/ ----
+(!) WARNING: Directory IS LISTABLE. No need to scan it.
+    (Use mode '-w' if you want to scan it anyway)
+
+-----------------
+END_TIME: Tue Jan  3 18:31:06 2023
+DOWNLOADED: 4612 - FOUND: 4
+```
+
+
+
 
 ***
 
