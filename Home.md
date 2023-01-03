@@ -368,6 +368,9 @@ DOWNLOADED: 276720 - FOUND: 36
 
 https://www.hackers-arise.com/post/2016/12/13/web-app-hacling-part-4-using-dirb-to-find-hidden-directories
 
+<details>
+<summary>click me</summary>
+
 ```console
 madasanya:vulns>>dirb http://192.168.56.101 /usr/share/dirb/wordlists/vulns/cgis.txt 
 
@@ -420,6 +423,7 @@ GENERATED WORDS: 3388
 END_TIME: Tue Jan  3 14:44:48 2023
 DOWNLOADED: 3388 - FOUND: 30
 ```
+</details>
 
 ***
 
@@ -432,3 +436,13 @@ DOWNLOADED: 3388 - FOUND: 30
 -> Possible to log in with that user and post on the forum 
 
 ![image](https://user-images.githubusercontent.com/64751701/210415424-e5008133-a2af-45ce-a958-51218c2eccb7.png)
+
+email contents: 
+
+```
+Hey Laurie,
+
+You cant connect to the databases now. Use root/Fg-'kKXBj87E:aJ$
+
+Best regards.
+```
