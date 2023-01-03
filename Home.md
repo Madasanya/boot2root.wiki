@@ -43,3 +43,13 @@ guide for gobuster: https://null-byte.wonderhowto.com/how-to/scan-websites-for-i
 using this wordlist: https://github.com/danielmiessler/SecLists/blob/master/Discovery/Web-Content/common.txt
 
 responsecodes from http: https://null-byte.wonderhowto.com/forum/http-request-request-methods-and-http-response-codes-0179947/
+
+
+
+***
+
+Forum:
+
+![image](https://user-images.githubusercontent.com/64751701/210414565-3ea4c656-b96b-4ef5-956b-0e5772c7c7d3.png)
+
+-> Possible to log in with that user and post on the forum 
