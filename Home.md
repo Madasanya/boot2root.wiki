@@ -53,3 +53,5 @@ Forum:
 ![image](https://user-images.githubusercontent.com/64751701/210414565-3ea4c656-b96b-4ef5-956b-0e5772c7c7d3.png)
 
 -> Possible to log in with that user and post on the forum 
+
+![image](https://user-images.githubusercontent.com/64751701/210415424-e5008133-a2af-45ce-a958-51218c2eccb7.png)
