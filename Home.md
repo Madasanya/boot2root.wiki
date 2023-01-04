@@ -451,3 +451,9 @@ Best regards.
 ```
 
 -> use to login to `192.168.56.101/phpmyadmin` with _root_ and pw `Fg-'kKXBj87E:aJ$`
+
+***
+
+SQL injection
+
+![image](https://user-images.githubusercontent.com/64751701/210540061-deea9ff0-e17b-4e86-b7cd-993e89fbee07.png)
