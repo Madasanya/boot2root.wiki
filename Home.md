@@ -456,4 +456,4 @@ Best regards.
 
 SQL injection
 
-![image](https://user-images.githubusercontent.com/64751701/210540061-deea9ff0-e17b-4e86-b7cd-993e89fbee07.png)
+![image](https://user-images.githubusercontent.com/64751701/210547452-a8070639-d91c-4615-ba26-faccffdbd078.png)
