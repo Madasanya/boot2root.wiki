@@ -6,8 +6,15 @@ https://www.infosecarticles.com/sumo-1-vulnhub-walkthrough/
 
 writeup:
 
+# IP address with bridge adapter setting
+
 The VM doesn't display its IP, but since my VM runs with the bridged adapter for the network, I can check from the admin page of my router.
 
+# Port scan
+
+<details>
+<summary>
+</summary>
 Now checking the ports on the VM.
 
 ```console
@@ -35,6 +42,8 @@ Service Info: Host: 127.0.1.1; OS: Linux; CPE: cpe:/o:linux:linux_kernel
 OS and Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
 Nmap done: 1 IP address (1 host up) scanned in 26.68 seconds
 ```
+</details>
+
 
 As port 80 is open, we can check what's on there from the browser.
 
@@ -53,6 +62,10 @@ responsecodes from http: https://null-byte.wonderhowto.com/forum/http-request-re
 # Dirb
 
 ## http
+
+<details>
+<summary>
+</summary>
 
 ```console
 madasanya:vulns>> dirb http://192.168.56.101/
@@ -85,8 +98,13 @@ GENERATED WORDS: 4612
 END_TIME: Tue Jan  3 18:31:06 2023
 DOWNLOADED: 4612 - FOUND: 4
 ```
+</details>
 
 ## https
+
+<details>
+<summary>
+</summary>
 
 ```console
 madasanya:vulns>>dirb https://192.168.56.101/
@@ -363,13 +381,14 @@ GENERATED WORDS: 4612
 END_TIME: Tue Jan  3 18:48:37 2023
 DOWNLOADED: 276720 - FOUND: 36
 ```
+</details>
 
 ## dirb cgi vulns
 
-https://www.hackers-arise.com/post/2016/12/13/web-app-hacling-part-4-using-dirb-to-find-hidden-directories
+In addition we can check for specific vulnerabilities (like cgi related) with Dirb [[xxx]](https://www.hackers-arise.com/post/2016/12/13/web-app-hacling-part-4-using-dirb-to-find-hidden-directories)
 
 <details>
-<summary>click me</summary>
+<summary></summary>
 
 ```console
 madasanya:vulns>>dirb http://192.168.56.101 /usr/share/dirb/wordlists/vulns/cgis.txt 
@@ -427,20 +446,50 @@ DOWNLOADED: 3388 - FOUND: 30
 
 ***
 
+## https scan - further investigations
+
+from the https scan with dirb the following entries seem to be very interesting and we want to have a closer look at them
+
+```console
+[...]
+==> DIRECTORY: https://192.168.56.101/forum/
+==> DIRECTORY: https://192.168.56.101/phpmyadmin/
+[...]
+==> DIRECTORY: https://192.168.56.101/webmail/
+[...]
+```
+
 # Forum
+
+Opening the link to the forum (**https://192.168.56.101/forum/**) reveals the following view:
+
+![image](https://user-images.githubusercontent.com/64751701/210801281-3fb18c30-2214-4dc6-88ce-618363c4341c.png)
+
+On the very right side of the site we can also see registered forum members:
+
+![image](https://user-images.githubusercontent.com/64751701/210801739-b6e5b880-e6e8-4465-ae09-159ae74530ef.png)
+
+From the forum entries the one with the title _Promblem login ?_ gives us interesting information:
 
 ![image](https://user-images.githubusercontent.com/64751701/210416615-d139cede-5275-486a-a0f0-1681bd87b053.png)
 
-```!q\]Ej?*5K5cy*AJ```
+It seems that the user _lmezard_ (the next login attempt is done by this user) by accident typed in first his password `!q\]Ej?*5K5cy*AJ` and not the username.
 
--> Possible to log in with that user and post on the forum 
+It is possible to log in with that user and post on the forum. Also we can see the profile details and get the user email.
 
-![image](https://user-images.githubusercontent.com/64751701/210415424-e5008133-a2af-45ce-a958-51218c2eccb7.png)
+![image](https://user-images.githubusercontent.com/64751701/210803970-352a72fa-d809-4a32-b4e9-d2f806ce388e.png)
 
-from here go to user details and get the user email.
-then from the found dirb https output check **https://192.168.56.101/webmail** and enter the email _laurie@borntosec.net_ and the password of user lmezard.
+# Webmail
 
-email contents: 
+rom the found dirb https output check **https://192.168.56.101/webmail** we open the site and enter the email _laurie@borntosec.net_ and the password `!q\]Ej?*5K5cy*AJ` of user _lmezard_.
+
+![image](https://user-images.githubusercontent.com/64751701/210804828-1210e513-30ee-45fd-9905-379360709c50.png)
+
+![image](https://user-images.githubusercontent.com/64751701/210805080-707142dc-69fe-4bb3-a2d4-6d6665ea7b38.png)
+
+One of the mails gives us further hints:
+
+Email contents _DB Access_: 
 
 ```
 Hey Laurie,
@@ -450,11 +499,15 @@ You cant connect to the databases now. Use root/Fg-'kKXBj87E:aJ$
 Best regards.
 ```
 
--> use to login to `192.168.56.101/phpmyadmin` with _root_ and pw `Fg-'kKXBj87E:aJ$`
+# phpmyadmin
+
+Use this information to login to **192.168.56.101/phpmyadmin** with _root_ and pw `Fg-'kKXBj87E:aJ$`
+
+![image](https://user-images.githubusercontent.com/64751701/210805431-703ed6d2-e26e-4857-9092-0e06f8496353.png)
 
 ***
 
-SQL injection
+# Web shell SQL injection
 
 https://www.securitynewspaper.com/2020/11/30/how-to-hack-mysql-databases-pentesting-phpmyadmin/
 
@@ -464,3 +517,22 @@ SELECT "<HTML><BODY><FORM METHOD=\"GET\" NAME=\"myform\" ACTION=\"\"><INPUT TYPE
 ```
 
 The file is saved in /var/lib/mysql/
+
+# Appendix
+
+## IP address with host-only ethernet adapter setting
+<details>
+<summary>
+</summary>
+If you can't find the IP address on your routers admin page, you can still switch your network from bridge adapter setting to host-only ethernet adapter setting of your VM.
+
+![image](https://media.discordapp.net/attachments/1059782199160868944/1059782572428754964/image.png)
+
+Don't forget to restrict the address range, so that your IP address lower and upper bound are the same. This will be the IP address that will be used for further actions. 
+
+![image](https://media.discordapp.net/attachments/1059782199160868944/1059782849022144553/image.png)
+</details>
+
+***
+
+![image](https://user-images.githubusercontent.com/64751701/210415424-e5008133-a2af-45ce-a958-51218c2eccb7.png)
