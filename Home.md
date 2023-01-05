@@ -446,7 +446,7 @@ DOWNLOADED: 3388 - FOUND: 30
 
 ***
 
-## https scan - further investigations
+# https scan - further investigations
 
 from the https scan with dirb the following entries seem to be very interesting and we want to have a closer look at them
 
@@ -459,7 +459,7 @@ from the https scan with dirb the following entries seem to be very interesting 
 [...]
 ```
 
-# Forum
+## Forum
 
 Opening the link to the forum (**https://192.168.56.101/forum/**) reveals the following view:
 
@@ -479,7 +479,7 @@ It is possible to log in with that user and post on the forum. Also we can see t
 
 ![image](https://user-images.githubusercontent.com/64751701/210803970-352a72fa-d809-4a32-b4e9-d2f806ce388e.png)
 
-# Webmail
+## Webmail
 
 rom the found dirb https output check **https://192.168.56.101/webmail** we open the site and enter the email _laurie@borntosec.net_ and the password `!q\]Ej?*5K5cy*AJ` of user _lmezard_.
 
@@ -499,7 +499,7 @@ You cant connect to the databases now. Use root/Fg-'kKXBj87E:aJ$
 Best regards.
 ```
 
-# phpmyadmin
+## phpmyadmin
 
 Use this information to login to **192.168.56.101/phpmyadmin** with _root_ and pw `Fg-'kKXBj87E:aJ$`
 
@@ -507,7 +507,7 @@ Use this information to login to **192.168.56.101/phpmyadmin** with _root_ and p
 
 ***
 
-# Web shell SQL injection
+### Web shell SQL injection
 
 Check if it this one: https://nvd.nist.gov/vuln/detail/CVE-2010-3056
 
