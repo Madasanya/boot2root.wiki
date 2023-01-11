@@ -529,7 +529,7 @@ In the `/home` directory we find a subdirectory called `LOOKATME`, which contain
 
 The contents of this file are `lmezard:G!@M6f4Eatau{sF"`, which looks like FTP credentials.
 
-If we log in with these credentials we find a `README` and a file called `fun`. To move on we need to crack this file!
+If we log in with these credentials we find a `README` and a file called `fun`. To move on we need to crack this file! [[yyy]](https://www.wikihow.com/Use-FTP)
 
 # Appendix
 
