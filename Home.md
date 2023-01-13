@@ -531,6 +531,10 @@ The contents of this file are `lmezard:G!@M6f4Eatau{sF"`, which looks like FTP c
 
 If we log in with these credentials we find a `README` and a file called `fun`. To move on we need to crack this file! [[yyy]](https://www.wikihow.com/Use-FTP)
 
+When running `file fun` we get the information that it is an tar chive, so we need to unpack it with `tar -xf fun`.
+Inside we now have a folder **ft_fun** which contains 750 files with the ending _.pcap_. Upon trying to open it with wireshark we get the error message that it is not a supported file. By running the `file` command again on one of these files we can see, that it is a simple ascii format.
+So let's have a look at the contents we can find here.
+
 # Appendix
 
 ## IP address with host-only ethernet adapter setting
