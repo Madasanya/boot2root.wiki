@@ -587,8 +587,8 @@ So the password probabably will contain the following characters `eahrIpt`. As a
 
 ## Bruteforce password
 
-The following script can be used to first run a programm to brute force all possible combinations for our password. Afterwards they get hashed and we'll use hydra to see if one of them fits to the user _laurie_.
-the files are in the project folder.
+The script `getPassword.sh`in the project folder can be used to first run a program to brute force all possible combinations for our password. Afterwards they get hashed and we'll use hydra to see if one of them fits to the user _laurie_.
+You can find all the files are in the project folder.
 
 ```console
 Hydra v9.0 (c) 2019 by van Hauser/THC - Please do not use in military or secret service organizations, or for illegal purposes.
