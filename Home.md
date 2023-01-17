@@ -529,13 +529,62 @@ In the `/home` directory we find a subdirectory called `LOOKATME`, which contain
 
 The contents of this file are `lmezard:G!@M6f4Eatau{sF"`, which looks like FTP credentials.
 
-## `fun`script analysis
+## `fun` script analysis
 
 If we log in with these credentials we find a `README` and a file called `fun`. To move on we need to crack this file! [[yyy]](https://www.wikihow.com/Use-FTP)
 
-When running `file fun` we get the information that it is an tar chive, so we need to unpack it with `tar -xf fun`.
+When running `file fun` we get the information that it is an tar archive, so we need to unpack it with `tar -xf fun`.
 Inside we now have a folder **ft_fun** which contains 750 files with the ending _.pcap_. Upon trying to open it with wireshark we get the error message that it is not a supported file. By running the `file` command again on one of these files we can see, that it is a simple ascii format.
 So let's have a look at the contents we can find here.
+
+An interesting part when analyzing the file `fun` is the main. It gives us further indications what to search for.
+```console
+int main() {
+	printf("M");
+	printf("Y");
+	printf(" ");
+	printf("P");
+	printf("A");
+	printf("S");
+	printf("S");
+	printf("W");
+	printf("O");
+	printf("R");
+	printf("D");
+	printf(" ");
+	printf("I");
+	printf("S");
+	printf(":");
+	printf(" ");
+	printf("%c",getme1());
+	printf("%c",getme2());
+	printf("%c",getme3());
+	printf("%c",getme4());
+	printf("%c",getme5());
+	printf("%c",getme6());
+	printf("%c",getme7());
+	printf("%c",getme8());
+	printf("%c",getme9());
+	printf("%c",getme10());
+	printf("%c",getme11());
+	printf("%c",getme12());
+	printf("\n");
+	printf("Now SHA-256 it and submit");
+}
+```
+
+For the function `getme9`to `getme12` we can find the characters `wnage` in the form of
+
+```console
+char getme12()
+{
+	return 'e';
+}
+```
+
+For the remaining 7 missing characters we don't have a function with a return value. But we have separated functions and separated return values.
+So the password probabably will contain the following characters `eahrIpt`. As also in an encryption tool like hashcat only the first character in brute force mode is from lower or capital letters, we will try this assumption here to. So the letters `eahrpt`need to be
+
 
 ## Bruteforce password
 
