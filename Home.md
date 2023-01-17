@@ -606,6 +606,177 @@ Hydra (https://github.com/vanhauser-thc/thc-hydra) finished at 2023-01-17 17:41:
 
 Use `330b845f32185747e4f8ca15d40ca59796035c89ea809fb5d30f4da83ecf45a4` to log in as user _laurie_ via ssh.
 
+In the home directory of our user _laurie_ we find two files. A `bomb` and a `README` which tells us to diffuse the bomb to get the password for the next user of the VM.
+
+Running the `bomb` program prompts us to move through six stages without failure and let's us enter some input.
+
+```console
+laurie@BornToSecHackMe:~$ ./bomb
+Welcome this is my little bomb !!!! You have 6 stages with
+only one life good luck !! Have a nice day!
+```
+
+Running it with `ltrace` provides little help, but we can check it out with `gdb`. 
+
+```console
+laurie@BornToSecHackMe:~$ gdb bomb
+GNU gdb (Ubuntu/Linaro 7.4-2012.04-0ubuntu2.1) 7.4-2012.04
+Copyright (C) 2012 Free Software Foundation, Inc.
+License GPLv3+: GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>
+This is free software: you are free to change and redistribute it.
+There is NO WARRANTY, to the extent permitted by law.  Type "show copying"
+and "show warranty" for details.
+This GDB was configured as "i686-linux-gnu".
+For bug reporting instructions, please see:
+<http://bugs.launchpad.net/gdb-linaro/>...
+Reading symbols from /home/laurie/bomb...done.
+(gdb) disas main
+Dump of assembler code for function main:
+   0x080489b0 <+0>:	push   %ebp
+   0x080489b1 <+1>:	mov    %esp,%ebp
+   0x080489b3 <+3>:	sub    $0x14,%esp
+   0x080489b6 <+6>:	push   %ebx
+   0x080489b7 <+7>:	mov    0x8(%ebp),%eax
+   0x080489ba <+10>:	mov    0xc(%ebp),%ebx
+   0x080489bd <+13>:	cmp    $0x1,%eax
+   0x080489c0 <+16>:	jne    0x80489d0 <main+32>
+   0x080489c2 <+18>:	mov    0x804b648,%eax
+   0x080489c7 <+23>:	mov    %eax,0x804b664
+   0x080489cc <+28>:	jmp    0x8048a30 <main+128>
+   0x080489ce <+30>:	mov    %esi,%esi
+   0x080489d0 <+32>:	cmp    $0x2,%eax
+   0x080489d3 <+35>:	jne    0x8048a10 <main+96>
+   0x080489d5 <+37>:	add    $0xfffffff8,%esp
+   0x080489d8 <+40>:	push   $0x8049620
+   0x080489dd <+45>:	mov    0x4(%ebx),%eax
+   0x080489e0 <+48>:	push   %eax
+   0x080489e1 <+49>:	call   0x8048880 <fopen@plt>
+   0x080489e6 <+54>:	mov    %eax,0x804b664
+   0x080489eb <+59>:	add    $0x10,%esp
+   0x080489ee <+62>:	test   %eax,%eax
+   0x080489f0 <+64>:	jne    0x8048a30 <main+128>
+   0x080489f2 <+66>:	add    $0xfffffffc,%esp
+   0x080489f5 <+69>:	mov    0x4(%ebx),%eax
+   0x080489f8 <+72>:	push   %eax
+   0x080489f9 <+73>:	mov    (%ebx),%eax
+   0x080489fb <+75>:	push   %eax
+   0x080489fc <+76>:	push   $0x8049622
+   0x08048a01 <+81>:	call   0x8048810 <printf@plt>
+   0x08048a06 <+86>:	add    $0xfffffff4,%esp
+   0x08048a09 <+89>:	push   $0x8
+   0x08048a0b <+91>:	call   0x8048850 <exit@plt>
+   0x08048a10 <+96>:	add    $0xfffffff8,%esp
+   0x08048a13 <+99>:	mov    (%ebx),%eax
+   0x08048a15 <+101>:	push   %eax
+   0x08048a16 <+102>:	push   $0x804963f
+---Type <return> to continue, or q <return> to quit---
+   0x08048a1b <+107>:	call   0x8048810 <printf@plt>
+   0x08048a20 <+112>:	add    $0xfffffff4,%esp
+   0x08048a23 <+115>:	push   $0x8
+   0x08048a25 <+117>:	call   0x8048850 <exit@plt>
+   0x08048a2a <+122>:	lea    0x0(%esi),%esi
+   0x08048a30 <+128>:	call   0x8049160 <initialize_bomb>
+   0x08048a35 <+133>:	add    $0xfffffff4,%esp
+   0x08048a38 <+136>:	push   $0x8049660
+   0x08048a3d <+141>:	call   0x8048810 <printf@plt>
+   0x08048a42 <+146>:	add    $0xfffffff4,%esp
+   0x08048a45 <+149>:	push   $0x80496a0
+   0x08048a4a <+154>:	call   0x8048810 <printf@plt>
+   0x08048a4f <+159>:	add    $0x20,%esp
+   0x08048a52 <+162>:	call   0x80491fc <read_line>
+   0x08048a57 <+167>:	add    $0xfffffff4,%esp
+   0x08048a5a <+170>:	push   %eax
+   0x08048a5b <+171>:	call   0x8048b20 <phase_1>
+   0x08048a60 <+176>:	call   0x804952c <phase_defused>
+   0x08048a65 <+181>:	add    $0xfffffff4,%esp
+   0x08048a68 <+184>:	push   $0x80496e0
+   0x08048a6d <+189>:	call   0x8048810 <printf@plt>
+   0x08048a72 <+194>:	add    $0x20,%esp
+   0x08048a75 <+197>:	call   0x80491fc <read_line>
+   0x08048a7a <+202>:	add    $0xfffffff4,%esp
+   0x08048a7d <+205>:	push   %eax
+   0x08048a7e <+206>:	call   0x8048b48 <phase_2>
+   0x08048a83 <+211>:	call   0x804952c <phase_defused>
+   0x08048a88 <+216>:	add    $0xfffffff4,%esp
+   0x08048a8b <+219>:	push   $0x8049720
+   0x08048a90 <+224>:	call   0x8048810 <printf@plt>
+   0x08048a95 <+229>:	add    $0x20,%esp
+   0x08048a98 <+232>:	call   0x80491fc <read_line>
+   0x08048a9d <+237>:	add    $0xfffffff4,%esp
+   0x08048aa0 <+240>:	push   %eax
+   0x08048aa1 <+241>:	call   0x8048b98 <phase_3>
+   0x08048aa6 <+246>:	call   0x804952c <phase_defused>
+   0x08048aab <+251>:	add    $0xfffffff4,%esp
+   0x08048aae <+254>:	push   $0x804973f
+---Type <return> to continue, or q <return> to quit---
+   0x08048ab3 <+259>:	call   0x8048810 <printf@plt>
+   0x08048ab8 <+264>:	add    $0x20,%esp
+   0x08048abb <+267>:	call   0x80491fc <read_line>
+   0x08048ac0 <+272>:	add    $0xfffffff4,%esp
+   0x08048ac3 <+275>:	push   %eax
+   0x08048ac4 <+276>:	call   0x8048ce0 <phase_4>
+   0x08048ac9 <+281>:	call   0x804952c <phase_defused>
+   0x08048ace <+286>:	add    $0xfffffff4,%esp
+   0x08048ad1 <+289>:	push   $0x8049760
+   0x08048ad6 <+294>:	call   0x8048810 <printf@plt>
+   0x08048adb <+299>:	add    $0x20,%esp
+   0x08048ade <+302>:	call   0x80491fc <read_line>
+   0x08048ae3 <+307>:	add    $0xfffffff4,%esp
+   0x08048ae6 <+310>:	push   %eax
+   0x08048ae7 <+311>:	call   0x8048d2c <phase_5>
+   0x08048aec <+316>:	call   0x804952c <phase_defused>
+   0x08048af1 <+321>:	add    $0xfffffff4,%esp
+   0x08048af4 <+324>:	push   $0x80497a0
+   0x08048af9 <+329>:	call   0x8048810 <printf@plt>
+   0x08048afe <+334>:	add    $0x20,%esp
+   0x08048b01 <+337>:	call   0x80491fc <read_line>
+   0x08048b06 <+342>:	add    $0xfffffff4,%esp
+   0x08048b09 <+345>:	push   %eax
+   0x08048b0a <+346>:	call   0x8048d98 <phase_6>
+   0x08048b0f <+351>:	call   0x804952c <phase_defused>
+   0x08048b14 <+356>:	xor    %eax,%eax
+   0x08048b16 <+358>:	mov    -0x18(%ebp),%ebx
+   0x08048b19 <+361>:	mov    %ebp,%esp
+   0x08048b1b <+363>:	pop    %ebp
+   0x08048b1c <+364>:	ret
+End of assembler dump.
+(gdb)
+```
+
+This tells us that the program is separated into six phases, which we can disassemble individually. 
+
+```console
+(gdb) disas phase_1
+Dump of assembler code for function phase_1:
+   0x08048b20 <+0>:	push   %ebp
+   0x08048b21 <+1>:	mov    %esp,%ebp
+   0x08048b23 <+3>:	sub    $0x8,%esp
+   0x08048b26 <+6>:	mov    0x8(%ebp),%eax
+   0x08048b29 <+9>:	add    $0xfffffff8,%esp
+   0x08048b2c <+12>:	push   $0x80497c0
+   0x08048b31 <+17>:	push   %eax
+   0x08048b32 <+18>:	call   0x8049030 <strings_not_equal>
+   0x08048b37 <+23>:	add    $0x10,%esp
+   0x08048b3a <+26>:	test   %eax,%eax
+   0x08048b3c <+28>:	je     0x8048b43 <phase_1+35>
+   0x08048b3e <+30>:	call   0x80494fc <explode_bomb>
+   0x08048b43 <+35>:	mov    %ebp,%esp
+   0x08048b45 <+37>:	pop    %ebp
+   0x08048b46 <+38>:	ret
+End of assembler dump.
+(gdb)
+```
+
+The `strings_not_equal` function checks if the input is equal to the expected solution and if not explodes the bomb/ends the program. So we only need to print the contents of the expected input which is later on compared. 
+
+```console
+(gdb) x/s 0x80497c0
+0x80497c0:	 "Public speaking is very easy."
+(gdb)
+```
+
+And there is our password for the first phase. 
+
 # Appendix
 
 ## IP address with host-only ethernet adapter setting
