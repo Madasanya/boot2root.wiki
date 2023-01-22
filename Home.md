@@ -970,6 +970,53 @@ The possible solutions to defuse the bomb are
 ```
 
 ### ./bomb phase_4
+
+The decompiling for phase_4 gives us the following code:
+
+```console
+int func4(int param_1)
+
+{
+  int iVar1;
+  int iVar2;
+  
+  if (param_1 < 2) {
+    iVar2 = 1;
+  }
+  else {
+    iVar1 = func4(param_1 + -1);
+    iVar2 = func4(param_1 + -2);
+    iVar2 = iVar2 + iVar1;
+  }
+  return iVar2;
+}
+```
+
+```console
+void phase_4(char *param_1)
+
+{
+  int iVar1;
+  int local_8;
+  
+  iVar1 = sscanf(param_1,"%d",&local_8);
+  if ((iVar1 != 1) || (local_8 < 1)) {
+    explode_bomb();
+  }
+  iVar1 = func4(local_8);
+  if (iVar1 != 0x37) {
+    explode_bomb();
+  }
+  return;
+}
+```
+
+`phase_4` needs minimum one argument of type number. This is then passed to a function and the return value is
+compared with the number *55*.
+When having a closer look at the function `func4`, we can see that it returns the [Fibonacci sequence](https://en.wikipedia.org/wiki/Fibonacci_number) value of a given number.
+
+To get 55 out of it and defuse the bomb we need to enter the value `9`.
+
 ### ./bomb phase_5
 
 Let's take a look at the decompiled code. 
