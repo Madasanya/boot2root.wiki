@@ -1061,6 +1061,124 @@ This leaves us with four valid solutions: `opekma`, `opukma`, `opekmq` and `opuk
 
 ### ./bomb phase_6
 
+`Ghidra` shows us the decompiled code. 
+
+```console
+/* WARNING: Type propagation algorithm not settling */
+
+void phase_6(undefined4 param_1)
+
+{
+  int *piVar1;
+  int iVar2;
+  int *piVar3;
+  int iVar4;
+  undefined1 *local_38;
+  int *local_34 [6];
+  int local_1c [6];
+  
+  local_38 = node1;
+  read_six_numbers(param_1,local_1c);
+  iVar4 = 0;
+  do {
+    iVar2 = iVar4;
+    if (5 < local_1c[iVar4] - 1U) {
+      explode_bomb();
+    }
+    while (iVar2 = iVar2 + 1, iVar2 < 6) {
+      if (local_1c[iVar4] == local_1c[iVar2]) {
+        explode_bomb();
+      }
+    }
+    iVar4 = iVar4 + 1;
+  } while (iVar4 < 6);
+  iVar4 = 0;
+  do {
+    iVar2 = 1;
+    piVar3 = (int *)local_38;
+    if (1 < local_1c[iVar4]) {
+      do {
+        piVar3 = (int *)piVar3[2];
+        iVar2 = iVar2 + 1;
+      } while (iVar2 < local_1c[iVar4]);
+    }
+    local_34[iVar4] = piVar3;
+    iVar4 = iVar4 + 1;
+  } while (iVar4 < 6);
+  iVar4 = 1;
+  piVar3 = local_34[0];
+  do {
+    piVar1 = local_34[iVar4];
+    piVar3[2] = (int)piVar1;
+    iVar4 = iVar4 + 1;
+    piVar3 = piVar1;
+  } while (iVar4 < 6);
+  piVar1[2] = 0;
+  iVar4 = 0;
+  do {
+    if (*local_34[0] < *(int *)local_34[0][2]) {
+      explode_bomb();
+    }
+    local_34[0] = (int *)local_34[0][2];
+    iVar4 = iVar4 + 1;
+  } while (iVar4 < 5);
+  return;
+}
+```
+
+This phase takes six numbers as input, converts them to integers and checks if they are smaller than seven. It then initialises a linked list with the values of variables called nodes and checks if the value of the node, corresponding to the index given by the input, is bigger than the value of the next. This means we need to sort the nodes by size. 
+
+Let's figure out what value they have with `gdb`.
+
+```console
+laurie@BornToSecHackMe:~$ gdb bomb
+GNU gdb (Ubuntu/Linaro 7.4-2012.04-0ubuntu2.1) 7.4-2012.04
+Copyright (C) 2012 Free Software Foundation, Inc.
+License GPLv3+: GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>
+This is free software: you are free to change and redistribute it.
+There is NO WARRANTY, to the extent permitted by law.  Type "show copying"
+and "show warranty" for details.
+This GDB was configured as "i686-linux-gnu".
+For bug reporting instructions, please see:
+<http://bugs.launchpad.net/gdb-linaro/>...
+Reading symbols from /home/laurie/bomb...done.
+(gdb) break phase_6
+Breakpoint 1 at 0x8048da1
+(gdb) run
+Starting program: /home/laurie/bomb
+Welcome this is my little bomb !!!! You have 6 stages with
+only one life good luck !! Have a nice day!
+Public speaking is very easy.
+Phase 1 defused. How about the next one?
+1 2 6 24 120 720
+That's number 2.  Keep going!
+1 b 214
+Halfway there!
+9
+So you got that one.  Try this one.
+opekma
+Good work!  On to the next...
+1 2 3 4 5 6
+
+Breakpoint 1, 0x08048da1 in phase_6 ()
+(gdb) print node1
+$1 = 253
+(gdb) print node2
+$2 = 725
+(gdb) print node3
+$3 = 301
+(gdb) print node4
+$4 = 997
+(gdb) print node5
+$5 = 212
+(gdb) print node6
+$6 = 432
+```
+
+With this we now only have to give the index of the nodes in descending order to pass the phase. 
+
+`4 2 6 3 1 5`
+
 # Appendix
 
 ## IP address with host-only ethernet adapter setting
