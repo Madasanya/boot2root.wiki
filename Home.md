@@ -1007,6 +1007,7 @@ Afterwards it shifts each character of our input string with bitwise & and `0xf`
 For us this means that we need to figure out which input gives us the appropriate index for `array.123` so that the output of the loop is "giants". We can use a little [script](https://github.com/Madasanya/boot2root/blob/main/phase_5.c) that gives us the shifted output, which we can match to each character of the alphabet and create our input string like that.
 
 `abcdefghijklmnopqrstuvwxyz`
+
 `srveawhobpnutfgisrveawhobp`
 
 This leaves us with four valid solutions: `opekma`, `opukma`, `opekmq` and `opukmq`. 
