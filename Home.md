@@ -971,6 +971,46 @@ The possible solutions to defuse the bomb are
 
 ### ./bomb phase_4
 ### ./bomb phase_5
+
+Let's take a look at the decompiled code. 
+
+```console
+void phase_5(int param_1)
+
+{
+  int iVar1;
+  undefined local_c [6];
+  undefined local_6;
+  
+  iVar1 = string_length(param_1);
+  if (iVar1 != 6) {
+    explode_bomb();
+  }
+  iVar1 = 0;
+  do {
+    local_c[iVar1] = (&array.123)[(char)(*(byte *)(iVar1 + param_1) & 0xf)];
+    iVar1 = iVar1 + 1;
+  } while (iVar1 < 6);
+  local_6 = 0;
+  iVar1 = strings_not_equal(local_c,"giants");
+  if (iVar1 != 0) {
+    explode_bomb();
+  }
+  return;
+}
+```
+
+This phase takes exactly six characters as input or explodes the bomb otherwise, as we can see in the `string_length` call. 
+
+Afterwards it shifts each character of our input string with bitwise & and `0xf` and uses the output as an index for an array called `array.123`, which contains `isrveawhobpnutfg` and stores the corresponding character in another string. That string is then compared to the word `giants`. 
+
+For us this means that we need to figure out which input gives us the appropriate index for `array.123` so that the output of the loop is "giants". We can use a little [script](https://github.com/Madasanya/boot2root/blob/main/phase_5.c) that gives us the shifted output, which we can match to each character of the alphabet and create our input string like that.
+
+`abcdefghijklmnopqrstuvwxyz`
+`srveawhobpnutfgisrveawhobp`
+
+This leaves us with four valid solutions: `opekma`, `opukma`, `opekmq` and `opukmq`. 
+
 ### ./bomb phase_6
 
 # Appendix
