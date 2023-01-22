@@ -606,6 +606,10 @@ Hydra (https://github.com/vanhauser-thc/thc-hydra) starting at 2023-01-17 17:32:
 Hydra (https://github.com/vanhauser-thc/thc-hydra) finished at 2023-01-17 17:41:15
 ```
 
+## User _laurie_
+
+### ./bomb
+
 Use `330b845f32185747e4f8ca15d40ca59796035c89ea809fb5d30f4da83ecf45a4` to log in as user _laurie_ via ssh.
 
 In the home directory of our user _laurie_ we find two files. A `bomb` and a `README` which tells us to diffuse the bomb to get the password for the next user of the VM.
@@ -745,6 +749,8 @@ End of assembler dump.
 (gdb)
 ```
 
+### ./bomb phase_1
+
 This tells us that the program is separated into six phases, which we can disassemble individually. 
 
 ```console
@@ -777,7 +783,9 @@ The `strings_not_equal` function checks if the input is equal to the expected so
 (gdb)
 ```
 
-And there is our password for the first phase. 
+And there is our password for the first phase.
+
+### ./bomb phase_2
 
 Disassembling phase_2 gives us 
 
@@ -870,6 +878,7 @@ multiplied with the index of the following number.
 
 The code to defuse the bomb is therefore `1 2 6 24 120 720)`.
 
+### ./bomb phase_3
 
 Let's also have a look at the decompiled code of phase_3:
 
@@ -960,6 +969,9 @@ The possible solutions to defuse the bomb are
 7 b 524
 ```
 
+### ./bomb phase_4
+### ./bomb phase_5
+### ./bomb phase_6
 
 # Appendix
 
