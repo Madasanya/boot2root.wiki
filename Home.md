@@ -819,6 +819,148 @@ End of assembler dump.
 (gdb)
 ```
 
+To get additional insights into the bomb file and what exactly it is doing, we can decompile it.
+With IDA that is a paid feature, but [Ghidra](https://ghidra-sre.org/) offers that functionality too,
+without additional costs.
+
+For the next phase we can find the following code:
+
+```console
+void read_six_numbers(char *param_1,int param_2)
+
+{
+  int iVar1;
+  
+  iVar1 = sscanf(param_1,"%d %d %d %d %d %d",param_2,param_2 + 4,param_2 + 8,param_2 + 0xc,
+                 param_2 + 0x10,param_2 + 0x14);
+  if (iVar1 < 6) {
+    explode_bomb();
+  }
+  return;
+}
+
+```console
+void phase_2(undefined4 param_1)
+{
+  int iVar1;
+  int aiStack_20 [7];
+  
+  read_six_numbers(param_1,aiStack_20 + 1);
+  if (aiStack_20[1] != 1) {
+    explode_bomb();
+  }
+  iVar1 = 1;
+  do {
+    if (aiStack_20[iVar1 + 1] != (iVar1 + 1) * aiStack_20[iVar1]) {
+      explode_bomb();
+    }
+    iVar1 = iVar1 + 1;
+  } while (iVar1 < 6);
+  return;
+}
+```
+
+The function `read_six_numbers` just checks if we have passed minimum 6 numbers that are devided by a space and 
+stores them for further usage.
+
+`phase_2` just checks if the first number is a *1* (to determine a correct start) and from the README we know
+that the second number is a *2*.
+The further code of `phase_2` simply checks if the next number is the product of the actual number
+multiplied with the index of the following number.
+
+The code to defuse the bomb is therefore `1 2 6 24 120 720)`.
+
+
+Let's also have a look at the decompiled code of phase_3:
+
+```console
+void phase_3(char *param_1)
+
+{
+  int iVar1;
+  char cVar2;
+  uint local_10;
+  char local_9;
+  int local_8;
+  
+  iVar1 = sscanf(param_1,"%d %c %d",&local_10,&local_9,&local_8);
+  if (iVar1 < 3) {
+    explode_bomb();
+  }
+  switch(local_10) {
+  case 0:
+    cVar2 = 'q';
+    if (local_8 != 0x309) {
+      explode_bomb();
+    }
+    break;
+  case 1:
+    cVar2 = 'b';
+    if (local_8 != 0xd6) {
+      explode_bomb();
+    }
+    break;
+  case 2:
+    cVar2 = 'b';
+    if (local_8 != 0x2f3) {
+      explode_bomb();
+    }
+    break;
+  case 3:
+    cVar2 = 'k';
+    if (local_8 != 0xfb) {
+      explode_bomb();
+    }
+    break;
+  case 4:
+    cVar2 = 'o';
+    if (local_8 != 0xa0) {
+      explode_bomb();
+    }
+    break;
+  case 5:
+    cVar2 = 't';
+    if (local_8 != 0x1ca) {
+      explode_bomb();
+    }
+    break;
+  case 6:
+    cVar2 = 'v';
+    if (local_8 != 0x30c) {
+      explode_bomb();
+    }
+    break;
+  case 7:
+    cVar2 = 'b';
+    if (local_8 != 0x20c) {
+      explode_bomb();
+    }
+    break;
+  default:
+    cVar2 = 'x';
+    explode_bomb();
+  }
+  if (cVar2 != local_9) {
+    explode_bomb();
+  }
+  return;
+}
+```
+
+The `sscanf` function indicates that the code contains a number, then a character and then again a number, devided
+by a space.
+When looking into the hint for that level, we know that the second value is the character `b`. So let's focus on
+the switch cases that also test the cases, where our second value is a `b`. This are the cases (and therefore our first value)
+1, 2 and 7. The third argument is checked within that cases (hex value) and needs to match the first value respectively.
+The possible solutions to defuse the bomb are
+
+```console
+1 b 214
+2 b 755
+7 b 524
+```
+
+
 # Appendix
 
 ## IP address with host-only ethernet adapter setting
