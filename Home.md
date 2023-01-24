@@ -1190,6 +1190,8 @@ opekma
 4 2 6 3 1 5
 ```
 
+<img width="1279" alt="Screen Shot 2023-01-24 at 8 18 57 PM" src="https://user-images.githubusercontent.com/70098821/214387811-69304249-bbf6-4275-92df-4953f2aeb3de.png">
+
 # Appendix
 
 ## IP address with host-only ethernet adapter setting
