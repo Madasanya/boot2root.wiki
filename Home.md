@@ -1179,6 +1179,17 @@ With this we now only have to give the index of the nodes in descending order to
 
 `4 2 6 3 1 5`
 
+With all the phases cleared we can put all the passwords into a single file and run `bomb` with that file as a parameter.
+
+```console
+Public speaking is very easy.
+1 2 6 24 120 720
+1 b 214
+9 austinpowers 1001
+opekma
+4 2 6 3 1 5
+```
+
 # Appendix
 
 ## IP address with host-only ethernet adapter setting
