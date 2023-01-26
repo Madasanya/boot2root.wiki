@@ -1337,7 +1337,34 @@ Running it gives us the following:
 
 <img width="1279" alt="Screen Shot 2023-01-24 at 8 18 57 PM" src="https://user-images.githubusercontent.com/70098821/214387811-69304249-bbf6-4275-92df-4953f2aeb3de.png">
 
-The letters combine to the word *SLASH*. As previously mentioned there was a hint about an encryption. Trying out a few stabdard ones (SHS256, SHA512 etc) leads to an *MD5* encryption and therefore to the password `646da671ca01bb5d84dbb5fb2238dc8e` for user zaz. 
+The letters combine to the word *SLASH*. As previously mentioned there was a hint about an encryption. Trying out a few stabdard ones (SHS256, SHA512 etc) leads to an *MD5* encryption and therefore to the password `646da671ca01bb5d84dbb5fb2238dc8e` for user zaz.
+
+# User zaz
+
+```console
+zaz@BornToSecHackMe:~$ ls -l
+total 5
+-rwsr-s--- 1 root zaz 4880 Oct  8  2015 exploit_me
+drwxr-x--- 3 zaz  zaz  107 Oct  8  2015 mail   
+``` 
+
+Opening it with Ghidra gives the follwoing decompiled code for the main:
+
+```c
+bool main(int param_1,int param_2)
+
+{
+  char local_90 [140];
+  
+  if (1 < param_1) {
+    strcpy(local_90,*(char **)(param_2 + 4));
+    puts(local_90);
+  }
+  return param_1 < 2;
+}
+```
+
+So if we provide an argument when executing `explot_me` it will be copied into another string with `strcpy` and this one then printed to the *stdout* with `puts`.
 
 # Appendix
 
