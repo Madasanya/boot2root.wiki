@@ -1283,7 +1283,18 @@ The correct would be `Publicspeakingisveryeasy.126241207201b2149opekmq426315`, b
 
 # User thor
 
-When logging into user _thor_ via ssh with `Publicspeakingisveryeasy.126241207201b2149opekmq426135`, we see the file *turtle*, which is just a plain ascii txt file.
+When logging into user _thor_ via ssh with `Publicspeakingisveryeasy.126241207201b2149opekmq426135`, we can see a `README` and an ASCII file `turtle`.
+
+```console
+thor@BornToSecHackMe:~$ ls
+README  turtle
+thor@BornToSecHackMe:~$ cat README
+Finish this challenge and use the result as password for 'zaz' user.
+thor@BornToSecHackMe:~$ file turtle
+turtle: ASCII text
+```
+With `scp -P 22 thor@192.168.178.62:/home/thor/turtle .` we can download `turtle` to our machine.
+
 
 ## turle
 
