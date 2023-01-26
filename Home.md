@@ -1298,7 +1298,7 @@ With `scp -P 22 thor@192.168.178.62:/home/thor/turtle .` we can download `turtle
 
 ## turle
 
-It contains about 1500 of french instructions that can be reduces these 4 actions:
+It contains about 1500 of french instructions that can be reduces these 4 actions (where `x` is a number):
 
 ```console
 Tourne gauche de x degrees
@@ -1307,9 +1307,9 @@ Tourne droite de x degrees
 Recule x spaces
 ```
 
-and also the hint `Can you digest the message? :)` that may indicate that we have to encrypt what we find.
+and in the last line also the hint `Can you digest the message? :)` that may indicate that we have to encrypt what we find.
 
-where `x` is a number.
+
 Thanks to tools like deepl we can translate that instantly
 
 ```console
@@ -1320,11 +1320,24 @@ Go back x spaces
 ```
 
 Further research on "turtle" combined with these instructions instantly give the result of a python drawing program.
-Having a look at the syntax of it and replacing the french instructions with the respective python code gives us a file, that provides the following output:
+Having a look at the syntax of it and replacing the french instructions with the respective python code leads to the following:
+
+```console
+import tkinter as TK
+import turtle
+s = turtle.getscreen()
+t = turtle.Turtle()
+t.left(x)
+t.forward(x)
+t.right(x)
+t.backward(x)
+```
+
+Running it gives us the following:
 
 <img width="1279" alt="Screen Shot 2023-01-24 at 8 18 57 PM" src="https://user-images.githubusercontent.com/70098821/214387811-69304249-bbf6-4275-92df-4953f2aeb3de.png">
 
-The letters combine to the word
+The letters combine to the word *SLASH*. As previously mentioned there was a hint about an encryption. Trying out a few stabdard ones (SHS256, SHA512 etc) leads to an *MD5* encryption and therefore to the password `646da671ca01bb5d84dbb5fb2238dc8e` for user zaz. 
 
 # Appendix
 
