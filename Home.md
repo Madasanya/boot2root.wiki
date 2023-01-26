@@ -1179,16 +1179,111 @@ With this we now only have to give the index of the nodes in descending order to
 
 `4 2 6 3 1 5`
 
+### ./bomb secret_phase
+
+While going through the bomb with Ghidra we discovered a secret phase that is called from the phase_defused function:
+
+```console
+void phase_defused(void)
+
+{
+  int iVar1;
+  undefined local_58 [4];
+  undefined local_54 [80];
+  
+  if (num_input_strings == 6) {
+    iVar1 = sscanf(input_strings + 0xf0,"%d %s",local_58,local_54);
+    if (iVar1 == 2) {
+      iVar1 = strings_not_equal(local_54,"austinpowers");
+      if (iVar1 == 0) {
+        printf("Curses, you\'ve found the secret phase!\n");
+        printf("But finding it and solving it are quite different...\n");
+        secret_phase();
+      }
+    }
+    printf("Congratulations! You\'ve defused the bomb!\n");
+  }
+  return;
+}
+```
+
+It checks if two arguments have been entered and if the second equals the string *austinpowers*. Also the first one is defined as a number.
+So far only one the password from phase_4 would match that form if we add the necessary string to it.
+
+`9 austinpowers`
+
+This indeed directly brings us to the function secret_phase that calls the function _fun7_:
+
+```console
+void secret_phase(void)
+
+{
+  undefined4 uVar1;
+  int iVar2;
+  
+  uVar1 = read_line();
+  iVar2 = __strtol_internal(uVar1,0,10,0);
+  if (1000 < iVar2 - 1U) {
+    explode_bomb();
+  }
+  iVar2 = fun7(n1,iVar2);
+  if (iVar2 != 7) {
+    explode_bomb();
+  }
+  printf("Wow! You\'ve defused the secret stage!\n");
+  phase_defused();
+  return;
+}
+
+```console
+int fun7(int *param_1,int param_2)
+
+{
+  int iVar1;
+  
+  if (param_1 == (int *)0x0) {
+    iVar1 = -1;
+  }
+  else if (param_2 < *param_1) {
+    iVar1 = fun7(param_1[1],param_2);
+    iVar1 = iVar1 * 2;
+  }
+  else if (param_2 == *param_1) {
+    iVar1 = 0;
+  }
+  else {
+    iVar1 = fun7(param_1[2],param_2);
+    iVar1 = iVar1 * 2 + 1;
+  }
+  return iVar1;
+}
+```
+
+As in phase 4 we have to deal with recursion here and similar to phase 6 a linked list is used.
+The input is one number that is not allowed to be bigger than 1001. The recursion termination criteria is reached when the input value equals the value of the node that is analyzed.
+Just trying out the node values leads to the value `1001 defusing the secret_phase.
+
+## ./bomb <file>
+
 With all the phases cleared we can put all the passwords into a single file and run `bomb` with that file as a parameter.
 
 ```console
 Public speaking is very easy.
 1 2 6 24 120 720
 1 b 214
-9 austinpowers 1001
+9 austinpowers
 opekma
 4 2 6 3 1 5
+1001
 ```
+
+Putting all the passwords together (without secret ones) and considering the fact, that pahse 3 and phase 5 have multiple solution, we have 12 possible passwords in total for user _thor_.
+
+The correct would be `Publicspeakingisveryeasy.126241207201b2149opekmq426315`, but due to a typo in the iso it is `Publicspeakingisveryeasy.126241207201b2149opekmq426135` where the 3 and 1 from the last phase needs to be swapped.
+
+# User thor
+
+when logging into user _thor_ via ssh with `Publicspeakingisveryeasy.126241207201b2149opekmq426135`, we can see 
 
 <img width="1279" alt="Screen Shot 2023-01-24 at 8 18 57 PM" src="https://user-images.githubusercontent.com/70098821/214387811-69304249-bbf6-4275-92df-4953f2aeb3de.png">
 
