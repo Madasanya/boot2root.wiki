@@ -1281,7 +1281,7 @@ Putting all the passwords together (without secret ones) and considering the fac
 
 The correct would be `Publicspeakingisveryeasy.126241207201b2149opekmq426315`, but due to a typo in the iso it is `Publicspeakingisveryeasy.126241207201b2149opekmq426135` where the 3 and 1 from the last phase needs to be swapped.
 
-# User thor
+## User thor
 
 When logging into user _thor_ via ssh with `Publicspeakingisveryeasy.126241207201b2149opekmq426135`, we can see a `README` and an ASCII file `turtle`.
 
@@ -1296,7 +1296,7 @@ turtle: ASCII text
 With `scp -P 22 thor@192.168.178.62:/home/thor/turtle .` we can download `turtle` to our machine.
 
 
-## turle
+### turtle
 
 It contains about 1500 of french instructions that can be reduces these 4 actions (where `x` is a number):
 
@@ -1339,7 +1339,7 @@ Running it gives us the following:
 
 The letters combine to the word *SLASH*. As previously mentioned there was a hint about an encryption. Trying out a few stabdard ones (SHS256, SHA512 etc) leads to an *MD5* encryption and therefore to the password `646da671ca01bb5d84dbb5fb2238dc8e` for user zaz.
 
-# User zaz
+## User zaz
 
 ```console
 zaz@BornToSecHackMe:~$ ls -l
