@@ -540,7 +540,7 @@ Inside we now have a folder **ft_fun** which contains 750 files with the ending 
 So let's have a look at the contents we can find here.
 
 An interesting part when analyzing the file `fun` is the main. It gives us further indications what to search for.
-```console
+```c
 int main() {
 	printf("M");
 	printf("Y");
@@ -577,7 +577,7 @@ int main() {
 
 For the function `getme9`to `getme12` we can find the characters `wnage` in the form of
 
-```console
+```c
 char getme12()
 {
 	return 'e';
@@ -833,7 +833,7 @@ without additional costs.
 
 For the next phase we can find the following code:
 
-```console
+```c
 void read_six_numbers(char *param_1,int param_2)
 
 {
@@ -847,7 +847,7 @@ void read_six_numbers(char *param_1,int param_2)
   return;
 }
 
-```console
+```c
 void phase_2(undefined4 param_1)
 {
   int iVar1;
@@ -882,7 +882,7 @@ The code to defuse the bomb is therefore `1 2 6 24 120 720)`.
 
 Let's also have a look at the decompiled code of phase_3:
 
-```console
+```c
 void phase_3(char *param_1)
 
 {
@@ -973,7 +973,7 @@ The possible solutions to defuse the bomb are
 
 The decompiling for phase_4 gives us the following code:
 
-```console
+```c
 int func4(int param_1)
 
 {
@@ -992,7 +992,7 @@ int func4(int param_1)
 }
 ```
 
-```console
+```c
 void phase_4(char *param_1)
 
 {
@@ -1021,7 +1021,7 @@ To get 55 out of it and defuse the bomb we need to enter the value `9`.
 
 Let's take a look at the decompiled code. 
 
-```console
+```c
 void phase_5(int param_1)
 
 {
@@ -1063,7 +1063,7 @@ This leaves us with four valid solutions: `opekma`, `opukma`, `opekmq` and `opuk
 
 `Ghidra` shows us the decompiled code. 
 
-```console
+```c
 /* WARNING: Type propagation algorithm not settling */
 
 void phase_6(undefined4 param_1)
@@ -1183,7 +1183,7 @@ With this we now only have to give the index of the nodes in descending order to
 
 While going through the bomb with Ghidra we discovered a secret phase that is called from the phase_defused function:
 
-```console
+```c
 void phase_defused(void)
 
 {
@@ -1214,7 +1214,7 @@ So far only one the password from phase_4 would match that form if we add the ne
 
 This indeed directly brings us to the function secret_phase that calls the function _fun7_:
 
-```console
+```c
 void secret_phase(void)
 
 {
@@ -1235,7 +1235,7 @@ void secret_phase(void)
   return;
 }
 
-```console
+```c
 int fun7(int *param_1,int param_2)
 
 {
@@ -1322,7 +1322,7 @@ Go back x spaces
 Further research on "turtle" combined with these instructions instantly give the result of a python drawing program.
 Having a look at the syntax of it and replacing the french instructions with the respective python code leads to the following:
 
-```console
+```python
 import tkinter as TK
 import turtle
 s = turtle.getscreen()
