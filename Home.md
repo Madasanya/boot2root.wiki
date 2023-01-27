@@ -610,6 +610,10 @@ Hydra (https://github.com/vanhauser-thc/thc-hydra) finished at 2023-01-17 17:41:
 
 ### ./bomb
 
+<details>
+<summary> Bomb detection
+</summary>
+
 Use `330b845f32185747e4f8ca15d40ca59796035c89ea809fb5d30f4da83ecf45a4` to log in as user _laurie_ via ssh.
 
 In the home directory of our user _laurie_ we find two files. A `bomb` and a `README` which tells us to diffuse the bomb to get the password for the next user of the VM.
@@ -621,6 +625,11 @@ laurie@BornToSecHackMe:~$ ./bomb
 Welcome this is my little bomb !!!! You have 6 stages with
 only one life good luck !! Have a nice day!
 ```
+</details>
+
+<details>
+<summary> Bomb analysis
+</summary>
 
 Running it with `ltrace` provides little help, but we can check it out with `gdb`. 
 
@@ -748,8 +757,11 @@ Dump of assembler code for function main:
 End of assembler dump.
 (gdb)
 ```
+</details>
 
-### ./bomb phase_1
+<details>
+<summary> Bomb phase 1
+</summary>
 
 This tells us that the program is separated into six phases, which we can disassemble individually. 
 
@@ -784,8 +796,11 @@ The `strings_not_equal` function checks if the input is equal to the expected so
 ```
 
 And there is our password for the first phase.
+</details>
 
-### ./bomb phase_2
+<details>
+<summary> Bomb phase 2
+</summary>
 
 Disassembling phase_2 gives us 
 
@@ -878,8 +893,11 @@ multiplied with the index of the following number.
 
 The code to defuse the bomb is therefore `1 2 6 24 120 720)`.
 
-### ./bomb phase_3
+</details>
 
+<details>
+<summary> Bomb phase 3
+</summary>
 Let's also have a look at the decompiled code of phase_3:
 
 ```c
@@ -968,8 +986,11 @@ The possible solutions to defuse the bomb are
 2 b 755
 7 b 524
 ```
+</details>
 
-### ./bomb phase_4
+<details>
+<summary> Bomb phase 4
+</summary>
 
 The decompiling for phase_4 gives us the following code:
 
@@ -1017,7 +1038,11 @@ When having a closer look at the function `func4`, we can see that it returns th
 
 To get 55 out of it and defuse the bomb we need to enter the value `9`.
 
-### ./bomb phase_5
+</details>
+
+<details>
+<summary> Bomb phase 5
+</summary>
 
 Let's take a look at the decompiled code. 
 
@@ -1059,7 +1084,11 @@ For us this means that we need to figure out which input gives us the appropriat
 
 This leaves us with four valid solutions: `opekma`, `opukma`, `opekmq` and `opukmq`. 
 
-### ./bomb phase_6
+</details>
+
+<details>
+<summary> Bomb phase 6
+</summary>
 
 `Ghidra` shows us the decompiled code. 
 
@@ -1179,7 +1208,11 @@ With this we now only have to give the index of the nodes in descending order to
 
 `4 2 6 3 1 5`
 
-### ./bomb secret_phase
+</details>
+
+<details>
+<summary> Bomb Secret Phase
+</summary>
 
 While going through the bomb with Ghidra we discovered a secret phase that is called from the phase_defused function:
 
@@ -1263,7 +1296,11 @@ As in phase 4 we have to deal with recursion here and similar to phase 6 a linke
 The input is one number that is not allowed to be bigger than 1001. The recursion termination criteria is reached when the input value equals the value of the node that is analyzed.
 Just trying out the node values leads to the value `1001 defusing the secret_phase.
 
-## ./bomb <file>
+</details>
+
+<details>
+<summary> ./bomb [file]
+</summary>
 
 With all the phases cleared we can put all the passwords into a single file and run `bomb` with that file as a parameter.
 
@@ -1276,12 +1313,19 @@ opekma
 4 2 6 3 1 5
 1001
 ```
+</details>
 
-Putting all the passwords together (without secret ones) and considering the fact, that pahse 3 and phase 5 have multiple solution, we have 12 possible passwords in total for user _thor_.
+Putting all the passwords together (without secret ones) and considering the fact, that phase 3 and phase 5 have multiple solution, we have 12 possible passwords in total for user _thor_.
 
 The correct would be `Publicspeakingisveryeasy.126241207201b2149opekmq426315`, but due to a typo in the iso it is `Publicspeakingisveryeasy.126241207201b2149opekmq426135` where the 3 and 1 from the last phase needs to be swapped.
 
-## User thor
+## User _thor_
+
+### turtle
+
+<details>
+<summary> Turtle discovery
+</summary>
 
 When logging into user _thor_ via ssh with `Publicspeakingisveryeasy.126241207201b2149opekmq426135`, we can see a `README` and an ASCII file `turtle`.
 
@@ -1295,31 +1339,43 @@ turtle: ASCII text
 ```
 With `scp -P 22 thor@192.168.178.62:/home/thor/turtle .` we can download `turtle` to our machine.
 
+</details>
 
-### turtle
+<details>
+<summary> Turtle analysis
+</summary>
 
 It contains about 1500 of french instructions that can be reduces these 4 actions (where `x` is a number):
 
 ```console
+[...]
 Tourne gauche de x degrees
 Avance x spaces
 Tourne droite de x degrees
 Recule x spaces
+[...]
 ```
 
 and in the last line also the hint `Can you digest the message? :)` that may indicate that we have to encrypt what we find.
 
 
-Thanks to tools like deepl we can translate that instantly
+Thanks to tools like deepl we can translate that instantly:
 
 ```console
+[...]
 Turn left x degrees
 Forward x spaces
 Turn right x degrees
 Go back x spaces
+[...]
 ```
+</details>
 
-Further research on "turtle" combined with these instructions instantly give the result of a python drawing program.
+<details>
+<summary> Turtle transformation
+</summary>
+
+Further research on "turtle" combined with these instructions immediatly give the result of a python drawing program.
 Having a look at the syntax of it and replacing the french instructions with the respective python code leads to the following:
 
 ```python
@@ -1327,17 +1383,26 @@ import tkinter as TK
 import turtle
 s = turtle.getscreen()
 t = turtle.Turtle()
+[...]
 t.left(x)
 t.forward(x)
 t.right(x)
 t.backward(x)
+[...]
 ```
 
+</details>
+
+<details>
+<summary> Turtle execution
+</summary>
 Running it gives us the following:
 
 <img width="1279" alt="Screen Shot 2023-01-24 at 8 18 57 PM" src="https://user-images.githubusercontent.com/70098821/214387811-69304249-bbf6-4275-92df-4953f2aeb3de.png">
 
-The letters combine to the word *SLASH*. As previously mentioned there was a hint about an encryption. Trying out a few stabdard ones (SHS256, SHA512 etc) leads to an *MD5* encryption and therefore to the password `646da671ca01bb5d84dbb5fb2238dc8e` for user zaz.
+</details>
+
+The letters combine to the word *SLASH*. As previously mentioned there was a hint about an encryption. Trying out a few standard ones (SHS256, SHA512 etc) leads to an *MD5* encryption and therefore to the password `646da671ca01bb5d84dbb5fb2238dc8e` for user zaz.
 
 ## User zaz
 
