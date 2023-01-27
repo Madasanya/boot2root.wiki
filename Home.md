@@ -523,7 +523,7 @@ Best regards.
 </details>
 
 <details>
-<summary>phpmyadmin
+<summary> phpmyadmin
 </summary>
 
 
@@ -531,7 +531,7 @@ Use this information to login to **192.168.56.101/phpmyadmin** with _root_ and p
 
 ![image](https://user-images.githubusercontent.com/64751701/210805431-703ed6d2-e26e-4857-9092-0e06f8496353.png)
 
-</deatils>
+</details>
 
 ***
 
