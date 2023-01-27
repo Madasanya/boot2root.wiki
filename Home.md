@@ -474,8 +474,9 @@ from the https scan with dirb the following entries seem to be very interesting 
 [...]
 ```
 
+## Forum
 <details>
-<summary> Forum
+<summary> Log analysis
 </summary>
 
 Opening the link to the forum (**https://192.168.56.101/forum/**) reveals the following view:
@@ -498,8 +499,10 @@ It is possible to log in with that user and post on the forum. Also we can see t
 
 </details>
 
+
+## Webmail
 <details>
-<summary> Webmail
+<summary> DB Access
 </summary>
 
 rom the found dirb https output check **https://192.168.56.101/webmail** we open the site and enter the email _laurie@borntosec.net_ and the password `!q\]Ej?*5K5cy*AJ` of user _lmezard_.
@@ -522,8 +525,10 @@ Best regards.
 
 </details>
 
+## phpmyadmin
+
 <details>
-<summary> phpmyadmin
+<summary> Login
 </summary>
 
 
@@ -533,9 +538,9 @@ Use this information to login to **192.168.56.101/phpmyadmin** with _root_ and p
 
 </details>
 
-***
-
-### Web shell SQL injection
+<details>
+<summary> Web shell SQL injection
+</summary>
 
 Check if it this one: https://nvd.nist.gov/vuln/detail/CVE-2010-3056
 
@@ -558,6 +563,8 @@ In the `/home` directory we find a subdirectory called `LOOKATME`, which contain
 `https://192.168.56.101/forum/templates_c/henneshell.php?cmd=cat+../../../../home/LOOKATME/password`
 
 The contents of this file are `lmezard:G!@M6f4Eatau{sF"`, which looks like FTP credentials.
+
+</details>
 
 ## `fun` script analysis
 
