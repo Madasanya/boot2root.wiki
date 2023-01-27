@@ -454,7 +454,9 @@ from the https scan with dirb the following entries seem to be very interesting 
 [...]
 ```
 
-## Forum
+<details>
+<summary> Forum
+</summary>
 
 Opening the link to the forum (**https://192.168.56.101/forum/**) reveals the following view:
 
@@ -474,7 +476,11 @@ It is possible to log in with that user and post on the forum. Also we can see t
 
 ![image](https://user-images.githubusercontent.com/64751701/210803970-352a72fa-d809-4a32-b4e9-d2f806ce388e.png)
 
-## Webmail
+</details>
+
+<details>
+<summary> Webmail
+</summary>
 
 rom the found dirb https output check **https://192.168.56.101/webmail** we open the site and enter the email _laurie@borntosec.net_ and the password `!q\]Ej?*5K5cy*AJ` of user _lmezard_.
 
@@ -494,11 +500,18 @@ You cant connect to the databases now. Use root/Fg-'kKXBj87E:aJ$
 Best regards.
 ```
 
-## phpmyadmin
+</details>
+
+<details>
+<summary>phpmyadmin
+</summary>
+
 
 Use this information to login to **192.168.56.101/phpmyadmin** with _root_ and pw `Fg-'kKXBj87E:aJ$`
 
 ![image](https://user-images.githubusercontent.com/64751701/210805431-703ed6d2-e26e-4857-9092-0e06f8496353.png)
+
+</deatils>
 
 ***
 
