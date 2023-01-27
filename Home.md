@@ -6,9 +6,29 @@ https://www.infosecarticles.com/sumo-1-vulnhub-walkthrough/
 
 writeup:
 
-# IP address with bridge adapter setting
+# IP address
+
+<details>
+<summary> Bridge adapter setting
+</summary>
 
 The VM doesn't display its IP, but since my VM runs with the bridged adapter for the network, I can check from the admin page of my router.
+
+</details>
+
+<details>
+<summary> Host-only ethernet adapter setting
+</summary>
+
+If you can't find the IP address on your routers admin page, you can still switch your network from bridge adapter setting to host-only ethernet adapter setting of your VM.
+
+![image](https://media.discordapp.net/attachments/1059782199160868944/1059782572428754964/image.png)
+
+Don't forget to restrict the address range, so that your IP address lower and upper bound are the same. This will be the IP address that will be used for further actions. 
+
+![image](https://media.discordapp.net/attachments/1059782199160868944/1059782849022144553/image.png)
+
+</details>
 
 # Port scan
 
@@ -1451,18 +1471,6 @@ http://shell-storm.org/shellcode/files/shellcode-806.html
 
 # Appendix
 
-## IP address with host-only ethernet adapter setting
-<details>
-<summary>
-</summary>
-If you can't find the IP address on your routers admin page, you can still switch your network from bridge adapter setting to host-only ethernet adapter setting of your VM.
-
-![image](https://media.discordapp.net/attachments/1059782199160868944/1059782572428754964/image.png)
-
-Don't forget to restrict the address range, so that your IP address lower and upper bound are the same. This will be the IP address that will be used for further actions. 
-
-![image](https://media.discordapp.net/attachments/1059782199160868944/1059782849022144553/image.png)
-</details>
 
 ***
 
