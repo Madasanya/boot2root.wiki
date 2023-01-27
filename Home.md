@@ -566,7 +566,10 @@ The contents of this file are `lmezard:G!@M6f4Eatau{sF"`, which looks like FTP c
 
 </details>
 
-## `fun` script analysis
+# ./fun
+<details>
+<summary> script analysis
+</summary>
 
 If we log in with these credentials we find a `README` and a file called `fun`. To move on we need to crack this file! [[yyy]](https://www.wikihow.com/Use-FTP)
 
@@ -622,7 +625,11 @@ char getme12()
 For the remaining 7 missing characters we don't have a function with a return value. But we have separated functions and separated return values.
 So the password probabably will contain the following characters `eahrIpt`. As also in an encryption tool like hashcat only the first character in brute force mode is from lower or capital letters, we will try this assumption here to. So from the characters `eahrpt` we have to create all possible combinations (6! = 720) and embed them between the other characters.
 
-## Bruteforce password
+</details>
+
+<details>
+<summary> Bruteforce password
+</summary>
 
 The script `getPassword.sh`in the project folder can be used to first run a program to brute force all possible combinations for our password. Afterwards they get hashed and we'll use hydra to see if one of them fits to the user _laurie_.
 You can find all the files are in the project folder.
@@ -640,6 +647,10 @@ Hydra (https://github.com/vanhauser-thc/thc-hydra) starting at 2023-01-17 17:32:
 1 of 1 target successfully completed, 1 valid password found
 Hydra (https://github.com/vanhauser-thc/thc-hydra) finished at 2023-01-17 17:41:15
 ```
+
+</details>
+
+# BornToSecHackMe
 
 ## User _laurie_
 
