@@ -13,7 +13,7 @@ The VM doesn't display its IP, but since my VM runs with the bridged adapter for
 # Port scan
 
 <details>
-<summary>
+<summary> nmap
 </summary>
 Now checking the ports on the VM.
 
@@ -61,10 +61,8 @@ responsecodes from http: https://null-byte.wonderhowto.com/forum/http-request-re
 ***
 # Dirb
 
-## http
-
 <details>
-<summary>
+<summary> http
 </summary>
 
 ```console
@@ -100,10 +98,8 @@ DOWNLOADED: 4612 - FOUND: 4
 ```
 </details>
 
-## https
-
 <details>
-<summary>
+<summary> https
 </summary>
 
 ```console
@@ -383,12 +379,11 @@ DOWNLOADED: 276720 - FOUND: 36
 ```
 </details>
 
-## dirb cgi vulns
+<details>
+<summary>dirb cgi vulns
+</summary>
 
 In addition we can check for specific vulnerabilities (like cgi related) with Dirb [[xxx](https://www.hackers-arise.com/post/2016/12/13/web-app-hacling-part-4-using-dirb-to-find-hidden-directories)
-
-<details>
-<summary></summary>
 
 ```console
 madasanya:vulns>>dirb http://192.168.56.101 /usr/share/dirb/wordlists/vulns/cgis.txt 
