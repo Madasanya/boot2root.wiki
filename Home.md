@@ -566,6 +566,47 @@ The contents of this file are `lmezard:G!@M6f4Eatau{sF"`, which looks like FTP c
 
 </details>
 
+<details>
+<summary> FTP
+</summary>
+
+We can log in as follows and search for files. These we can sent directly to our actual machine for further analysis.
+
+```console
+madasanya:~>> ftp 192.168.56.101
+Connected to 192.168.56.101.
+220 Welcome on this server
+Name (192.168.56.101:madasanya): lmezard
+331 Please specify the password.
+Password:
+230 Login successful.
+Remote system type is UNIX.
+Using binary mode to transfer files.
+ftp> pass
+Passive mode on.
+ftp> ls
+227 Entering Passive Mode (192,168,56,101,127,123).
+150 Here comes the directory listing.
+-rwxr-x---    1 1001     1001           96 Oct 15  2015 README
+-rwxr-x---    1 1001     1001       808960 Oct 08  2015 fun
+226 Directory send OK.
+ftp> get fun
+local: fun remote: fun
+227 Entering Passive Mode (192,168,56,101,102,160).
+150 Opening BINARY mode data connection for fun (808960 bytes).
+226 Transfer complete.
+808960 bytes received in 0.08 secs (9.3219 MB/s)
+ftp> get README
+local: README remote: README
+227 Entering Passive Mode (192,168,56,101,229,228).
+150 Opening BINARY mode data connection for README (96 bytes).
+226 Transfer complete.
+96 bytes received in 0.00 secs (37.4252 kB/s)
+ftp> exit
+221 Goodbye.
+```
+</details>
+
 # ./fun
 <details>
 <summary> script analysis
