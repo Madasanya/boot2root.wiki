@@ -690,7 +690,7 @@ Hydra (https://github.com/vanhauser-thc/thc-hydra) finished at 2023-01-17 17:41:
 ### ./bomb
 
 <details>
-<summary> Bomb detection
+<summary> bomb detection
 </summary>
 
 Use `330b845f32185747e4f8ca15d40ca59796035c89ea809fb5d30f4da83ecf45a4` to log in as user _laurie_ via ssh.
@@ -707,7 +707,7 @@ only one life good luck !! Have a nice day!
 </details>
 
 <details>
-<summary> Bomb analysis
+<summary> bomb analysis
 </summary>
 
 Running it with `ltrace` provides little help, but we can check it out with `gdb`. 
@@ -839,7 +839,7 @@ End of assembler dump.
 </details>
 
 <details>
-<summary> Bomb phase 1
+<summary> bomb phase 1
 </summary>
 
 This tells us that the program is separated into six phases, which we can disassemble individually. 
@@ -878,7 +878,7 @@ And there is our password for the first phase.
 </details>
 
 <details>
-<summary> Bomb phase 2
+<summary> bomb phase 2
 </summary>
 
 Disassembling phase_2 gives us 
@@ -975,7 +975,7 @@ The code to defuse the bomb is therefore `1 2 6 24 120 720)`.
 </details>
 
 <details>
-<summary> Bomb phase 3
+<summary> bomb phase 3
 </summary>
 Let's also have a look at the decompiled code of phase_3:
 
@@ -1068,7 +1068,7 @@ The possible solutions to defuse the bomb are
 </details>
 
 <details>
-<summary> Bomb phase 4
+<summary> bomb phase 4
 </summary>
 
 The decompiling for phase_4 gives us the following code:
@@ -1120,7 +1120,7 @@ To get 55 out of it and defuse the bomb we need to enter the value `9`.
 </details>
 
 <details>
-<summary> Bomb phase 5
+<summary> bomb phase 5
 </summary>
 
 Let's take a look at the decompiled code. 
@@ -1166,7 +1166,7 @@ This leaves us with four valid solutions: `opekma`, `opukma`, `opekmq` and `opuk
 </details>
 
 <details>
-<summary> Bomb phase 6
+<summary> bomb phase 6
 </summary>
 
 `Ghidra` shows us the decompiled code. 
@@ -1290,7 +1290,7 @@ With this we now only have to give the index of the nodes in descending order to
 </details>
 
 <details>
-<summary> Bomb Secret Phase
+<summary> bomb Secret Phase
 </summary>
 
 While going through the bomb with Ghidra we discovered a secret phase that is called from the phase_defused function:
@@ -1403,7 +1403,7 @@ The correct would be `Publicspeakingisveryeasy.126241207201b2149opekmq426315`, b
 ### turtle
 
 <details>
-<summary> Turtle discovery
+<summary> turtle discovery
 </summary>
 
 When logging into user _thor_ via ssh with `Publicspeakingisveryeasy.126241207201b2149opekmq426135`, we can see a `README` and an ASCII file `turtle`.
@@ -1421,7 +1421,7 @@ With `scp -P 22 thor@192.168.178.62:/home/thor/turtle .` we can download `turtle
 </details>
 
 <details>
-<summary> Turtle analysis
+<summary> turtle analysis
 </summary>
 
 It contains about 1500 of french instructions that can be reduces these 4 actions (where `x` is a number):
@@ -1451,7 +1451,7 @@ Go back x spaces
 </details>
 
 <details>
-<summary> Turtle transformation
+<summary> turtle transformation
 </summary>
 
 Further research on "turtle" combined with these instructions immediatly give the result of a python drawing program.
@@ -1473,7 +1473,7 @@ t.backward(x)
 </details>
 
 <details>
-<summary> Turtle execution
+<summary> turtle execution
 </summary>
 Running it gives us the following:
 
@@ -1485,6 +1485,12 @@ The letters combine to the word *SLASH*. As previously mentioned there was a hin
 
 ## User zaz
 
+### ./exploit_me
+
+<details>
+<summary> exploit_me discovery
+</summary>
+
 ```console
 zaz@BornToSecHackMe:~$ ls -l
 total 5
@@ -1492,7 +1498,13 @@ total 5
 drwxr-x--- 3 zaz  zaz  107 Oct  8  2015 mail   
 ``` 
 
-Opening it with Ghidra gives the follwoing decompiled code for the main:
+</details>
+
+<details>
+<summary> exploit_me analysis
+</summary>
+
+Opening it with Ghidra gives the following decompiled code for the main:
 
 ```c
 bool main(int param_1,int param_2)
@@ -1511,6 +1523,12 @@ bool main(int param_1,int param_2)
 So if we provide an argument when executing `exploit_me` it will be copied into another string with `strcpy` and this one then printed to the *stdout* with `puts`.
 
 The vulnerability here comes from the use of strcpy with a destination size of 140. We can cause a buffer overflow and then inject the call of a shell with user root.
+
+</details>
+
+<details>
+<summary> exploit_me exploit
+</summary>
 
 In order to do so, we can use a return-to-libc exploit. [[xxx]](https://www.ired.team/offensive-security/code-injection-process-injection/binary-exploitation/return-to-libc-ret2libc) With this we only need to find the address of `exploit_me`'s `exit()`-call and overwrite it with a `system()`-call that takes `"/bin/sh"` as an argument. First we need those memory addresses.
 
@@ -1575,6 +1593,8 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 # whoami
 root
 ```
+
+</details>
 
 # Appendix
 
