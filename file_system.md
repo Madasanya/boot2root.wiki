@@ -1,6 +1,6 @@
 ## Extracting the ISO files
 
-Once we have downloaded the ISO, we can extract the fileystem with 7zip.
+Once we have downloaded the ISO, we can extract the fileystem with 7zip. [[001]](https://www.tecmint.com/extract-files-from-iso-files-linux/)
 
 ```console
 kali@kali:~$ 7z x BornToSecHackMe-v1.1.iso
@@ -39,7 +39,7 @@ README.diskdefines   filesystem.manifest-desktop  filesystem.squashfs  vmlinuz
 filesystem.manifest  filesystem.size
 ```
 
-Thankfully we can easily uncompress it with `unsquashfs`. [[xxx]](https://manpages.debian.org/testing/squashfs-tools/unsquashfs.1.en.html)
+Thankfully we can easily uncompress it with `unsquashfs`. [[002]](https://manpages.debian.org/testing/squashfs-tools/unsquashfs.1.en.html)
 
 ```console
 kali@kali:casper$ unsquashfs filesystem.squashfs
