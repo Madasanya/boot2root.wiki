@@ -1,11 +1,3 @@
-Welcome to the boot2root wiki!
-
-**vulnerability walkthrough**
-
-https://www.infosecarticles.com/sumo-1-vulnhub-walkthrough/
-
-writeup:
-
 # IP address
 
 <details>
@@ -1519,14 +1511,6 @@ bool main(int param_1,int param_2)
 So if we provide an argument when executing `exploit_me` it will be copied into another string with `strcpy` and this one then printed to the *stdout* with `puts`.
 
 The vulnerability here comes from the use of strcpy with a destination size of 140. We can cause a buffer overflow and then inject the call of a shell with user root.
-
-https://www.tallan.com/blog/2019/04/04/exploring-buffer-overflows-in-c-part-two-the-exploit/
-
-https://pointerless.wordpress.com/2012/02/26/strcpy-security-exploit-how-to-easily-buffer-overflow/
-
-http://shell-storm.org/shellcode/index.html
-
-http://shell-storm.org/shellcode/files/shellcode-806.html
 
 ```console
 zaz@BornToSecHackMe:~$ gdb exploit_me
