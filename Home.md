@@ -1,4 +1,8 @@
-# IP address
+# Abstract
+
+# Exploratory work
+
+## IP address
 
 <details>
 <summary> Bridge adapter setting
@@ -22,7 +26,7 @@ Don't forget to restrict the address range, so that your IP address lower and up
 
 </details>
 
-# Port scan
+## Port scan
 
 <details>
 <summary> nmap
@@ -71,7 +75,7 @@ responsecodes from http: https://null-byte.wonderhowto.com/forum/http-request-re
 
 
 ***
-# Dirb
+## Dirb
 
 <details>
 <summary> http
@@ -453,7 +457,7 @@ DOWNLOADED: 3388 - FOUND: 30
 
 ***
 
-# https scan - further investigations
+## https scan - further investigations
 
 from the https scan with dirb the following entries seem to be very interesting and we want to have a closer look at them
 
@@ -466,7 +470,7 @@ from the https scan with dirb the following entries seem to be very interesting 
 [...]
 ```
 
-## Forum
+### Forum
 <details>
 <summary> Log analysis
 </summary>
@@ -492,7 +496,7 @@ It is possible to log in with that user and post on the forum. Also we can see t
 </details>
 
 
-## Webmail
+### Webmail
 <details>
 <summary> DB Access
 </summary>
@@ -517,7 +521,7 @@ Best regards.
 
 </details>
 
-## phpmyadmin
+### phpmyadmin
 
 <details>
 <summary> Login
