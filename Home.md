@@ -49,7 +49,6 @@ User laurie
 `laurie:330b845f32185747e4f8ca15d40ca59796035c89ea809fb5d30f4da83ecf45a4`
 
 ```console
-madasanya:~>> scp laurie@192.168.56.101:bomb .
 madasanya:~>> ./bomb defusion
 [...]
 madasanya:~>> ./bomb defusion_secret
