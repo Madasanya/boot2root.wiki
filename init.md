@@ -1,4 +1,4 @@
-Once we start the virtual machine, we can press `shift` while it's booting to overwrite the `init` stage of the boot process. Here we can substitute `inittab` with a shell.
+Once we start the virtual machine, we can press `shift` while it's booting to overwrite the `init` stage of the boot process. Here we can substitute `inittab` with a shell. [[001](http://www.ubuntugeek.com/how-to-recover-password-under-ubuntu.html)]
 
 ```console
 boot: live init=/bin/bash
