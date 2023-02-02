@@ -74,7 +74,7 @@ madasanya:~>> echo -n SLASH | md5sum | cut -f1 -d' '
 
 User zaz
 
-zah:`646da671ca01bb5d84dbb5fb2238dc8e`
+zaz:`646da671ca01bb5d84dbb5fb2238dc8e`
 
 ```console
 madasanya:~>> ssh zaz@192.168.56.101
