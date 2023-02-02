@@ -78,6 +78,10 @@ zah:`646da671ca01bb5d84dbb5fb2238dc8e`
 
 ```console
 madasanya:~>> ssh zaz@192.168.56.101
+zaz@BornToSecHackMe:~$ ls -l
+total 5
+-rwsr-s--- 1 root zaz 4880 Oct  8  2015 exploit_me
+drwxr-x--- 3 zaz  zaz  107 Oct  8  2015 mail
 zaz@BornToSecHackMe:~$ gdb exploit_me
 [...]
 (gdb) disas main
