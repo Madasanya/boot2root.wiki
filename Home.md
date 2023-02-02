@@ -68,8 +68,8 @@ maggi >> bin/turtle.py
 ```
 
 ```console
-madasanya:~>> echo -n SLASH | md5sum
-646da671ca01bb5d84dbb5fb2238dc8e  -
+madasanya:~>> echo -n SLASH | md5sum | cut -f1 -d' '
+646da671ca01bb5d84dbb5fb2238dc8e
 ```
 
 User zaz
