@@ -52,6 +52,8 @@ User laurie
 madasanya:~>> scp laurie@192.168.56.101:bomb .
 madasanya:~>> ./bomb defusion
 [...]
+madasanya:~>> ./bomb defusion_secret
+[...]
 ```
 
 User thor (typo corrected!)
