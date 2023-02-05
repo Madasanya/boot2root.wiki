@@ -715,7 +715,7 @@ that the second number is a *2*.
 The further code of `phase_2` simply checks if the next number is the product of the actual number
 multiplied with the index of the following number.
 
-The code to defuse the bomb is therefore `1 2 6 24 120 720)`.
+The code to defuse the bomb is therefore `1 2 6 24 120 720`.
 
 </details>
 
